@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academic Student Registry — Administration</title>
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='10' fill='%231b3322'/><text x='22' y='72' font-family='serif' font-size='60' font-weight='bold' fill='%23f2efe9'>R</text></svg>">
+    <!-- Boxicons for minimal icons -->
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <!-- Style Sheet -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- TOAST NOTIFICATION ENGINE -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- ==========================================
+         1. EDITORIAL ADMIN LOGIN VIEW
+         ========================================== -->
+    <div id="loginView" class="view active">
+        <div class="login-container">
+            <div class="login-card">
+                <div class="brand">
+                    <div class="brand-logo"><i class='bx bx-book-open'></i></div>
+                    <span class="brand-name">Academic Registry</span>
+                </div>
+                <div class="login-header">
+                    <h2>Admin Portal</h2>
+                    <p>Provide secure credentials to access the registry logs</p>
+                </div>
+                
+                <!-- Errors -->
+                <div class="error-message" id="loginError">
+                    <i class='bx bx-info-circle'></i>
+                    <span id="loginErrorText">Credentials invalid. Please try again.</span>
+                </div>
+
+                <form id="loginForm" novalidate>
+                    <div class="form-group">
+                        <label class="form-label" for="username">Username</label>
+                        <input class="form-input" type="text" id="username" placeholder="e.g. registrar" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="password">Password</label>
+                        <input class="form-input" type="password" id="password" placeholder="••••••••" required>
+                    </div>
+
+                    <button class="btn" type="submit">
+                        <span>Authenticate Access</span>
+                        <i class='bx bx-right-arrow-alt'></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         2. REGISTRY LEDGER VIEW (Asymmetric Asynchronous Layout)
+         ========================================== -->
+    <div id="portalView" class="view">
+        
+        <!-- INSTITUTIONAL TOP BAR -->
+        <header class="topbar">
+            <div class="topbar-logo-area">
+                <div class="brand-logo"><i class='bx bx-book-open'></i></div>
+                <div>
+                    <h1>Academic Student Registry</h1>
+                    <p class="subtitle">Enrollment Management & Student Directory</p>
+                </div>
+            </div>
+            
+            <div class="topbar-actions">
+                <div class="user-badge-container">
+                    <div class="avatar" id="avatarName">R</div>
+                    <span id="adminUserDisplay">Registrar</span>
+                </div>
+                <button class="theme-toggle-btn" id="themeToggle" title="Toggle Classic/Dark Palette">
+                    <i class='bx bx-palette' id="themeIcon"></i>
+                </button>
+                <button class="btn btn-logout" id="logoutBtn">
+                    <span>Sign Out</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- MAIN LAYOUT: SPLIT PANEL -->
+        <div class="ledger-layout">
+            
+            <!-- LEFT CONTROL PANEL: FILTERS & STATUS -->
+            <aside class="control-panel">
+                <div class="panel-section">
+                    <h3>Search Registry</h3>
+                    <div class="search-box">
+                        <input type="text" class="search-input" id="searchBar" placeholder="Search by ID or Name...">
+                        <i class='bx bx-search search-icon'></i>
+                    </div>
+                </div>
+
+                <div class="panel-section">
+                    <h3>Summary Statistics</h3>
+                    <div class="registry-stats">
+                        <div class="stat-line">
+                            <span class="stat-lbl">Active Enrolments</span>
+                            <span class="stat-val" id="statTotalStudents">0</span>
+                        </div>
+                        <div class="stat-line">
+                            <span class="stat-lbl">Divisions (Depts)</span>
+                            <span class="stat-val" id="statDepartments">0</span>
+                        </div>
+                        <div class="stat-line">
+                            <span class="stat-lbl">Course Catalogs</span>
+                            <span class="stat-val" id="statCourses">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel-section" style="border-bottom: none;">
+                    <h3>Quick Actions</h3>
+                    <button class="btn" id="openAddStudentModal">
+                        <i class='bx bx-plus'></i>
+                        <span>Enrol New Student</span>
+                    </button>
+                </div>
+            </aside>
+
+            <!-- RIGHT WORKSPACE: THE LEDGER LIST -->
+            <main class="ledger-main">
+                <div class="table-container-card">
+                    
+                    <!-- DATA TABLE -->
+                    <div class="data-table-wrapper">
+                        <table class="data-table" id="studentTable">
+                            <thead>
+                                <tr>
+                                    <th>Student ID</th>
+                                    <th>Full Name</th>
+                                    <th>Email ID</th>
+                                    <th>Phone</th>
+                                    <th>Division</th>
+                                    <th>Active Course</th>
+                                    <th style="width: 100px; text-align: right;">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="studentTableBody">
+                                <!-- Loaded dynamically via app.js -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- EMPTY LEDGER STATE -->
+                    <div class="empty-state" id="tableEmptyState">
+                        <i class='bx bx-receipt empty-icon'></i>
+                        <h3>Ledger Empty</h3>
+                        <p>No active student logs match your filter criteria.</p>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         3. ENROLMENT FORM MODAL (Classic Design)
+         ========================================== -->
+    <div class="modal-overlay" id="studentModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Enrol New Student</h3>
+                <i class='bx bx-x modal-close-btn' id="closeStudentModal"></i>
+            </div>
+            
+            <form id="studentForm" novalidate>
+                <input type="hidden" id="studentDbId">
+                <div class="modal-body">
+                    <div class="form-grid">
+                        
+                        <!-- Student ID -->
+                        <div class="form-group">
+                            <label class="form-label" for="formStudentId">Student Registry ID *</label>
+                            <input class="form-input" type="text" id="formStudentId" placeholder="e.g. STU-2026-0001" required>
+                            <span class="invalid-feedback" id="valStudentId">Registry ID is mandatory</span>
+                        </div>
+
+                        <!-- Full Name -->
+                        <div class="form-group">
+                            <label class="form-label" for="formFullName">Full Legal Name *</label>
+                            <input class="form-input" type="text" id="formFullName" placeholder="e.g. Alice Smith" required>
+                            <span class="invalid-feedback" id="valFullName">Legal name is mandatory</span>
+                        </div>
+
+                        <!-- Email ID -->
+                        <div class="form-group">
+                            <label class="form-label" for="formEmailId">Institutional Email *</label>
+                            <input class="form-input" type="email" id="formEmailId" placeholder="e.g. alice@university.edu" required>
+                            <span class="invalid-feedback" id="valEmailId">Valid Email is mandatory</span>
+                        </div>
+
+                        <!-- Phone Number -->
+                        <div class="form-group">
+                            <label class="form-label" for="formPhoneNumber">Contact Phone *</label>
+                            <input class="form-input" type="tel" id="formPhoneNumber" placeholder="e.g. 9876543210" required>
+                            <span class="invalid-feedback" id="valPhoneNumber">Valid phone (10-15 digits) is mandatory</span>
+                        </div>
+
+                        <!-- Department -->
+                        <div class="form-group">
+                            <label class="form-label" for="formDepartment">Academic Division *</label>
+                            <select class="form-input" id="formDepartment" required>
+                                <option value="" disabled selected>Select Division</option>
+                                <option value="CSE">Division of Computer Science (CSE)</option>
+                                <option value="ECE">Division of Electronics (ECE)</option>
+                                <option value="ME">Division of Mechanical Eng. (ME)</option>
+                                <option value="Civil">Division of Civil Engineering</option>
+                                <option value="MBA">School of Business Admin. (MBA)</option>
+                            </select>
+                            <span class="invalid-feedback" id="valDepartment">Division is mandatory</span>
+                        </div>
+
+                        <!-- Course Name -->
+                        <div class="form-group">
+                            <label class="form-label" for="formCourseName">Course Program *</label>
+                            <input class="form-input" type="text" id="formCourseName" placeholder="e.g. Artificial Intelligence" required>
+                            <span class="invalid-feedback" id="valCourseName">Course program is mandatory</span>
+                        </div>
+
+                        <!-- Address -->
+                        <div class="form-group full-width">
+                            <label class="form-label" for="formAddress">Permanent Residential Address *</label>
+                            <textarea class="form-input" id="formAddress" placeholder="Street, City, State, ZIP" rows="3" required></textarea>
+                            <span class="invalid-feedback" id="valAddress">Address is mandatory</span>
+                        </div>
+
+                    </div>
+                </div>
+                
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" type="button" id="cancelStudentModal">Cancel</button>
+                    <button class="btn" type="submit" id="saveStudentBtn">
+                        <i class='bx bx-save'></i>
+                        <span>Enrol Student</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         4. DETAILS PANEL MODAL (Classic Book Style)
+         ========================================== -->
+    <div class="modal-overlay" id="detailsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Student Registry Entry</h3>
+                <i class='bx bx-x modal-close-btn' id="closeDetailsModal"></i>
+            </div>
+            <div class="modal-body">
+                <div class="detail-grid">
+                    
+                    <div class="detail-item">
+                        <div class="detail-label">Registry Student ID</div>
+                        <div class="detail-value" id="detStudentId">-</div>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <div class="detail-label">Full Legal Name</div>
+                        <div class="detail-value" id="detFullName">-</div>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <div class="detail-label">Institutional Email</div>
+                        <div class="detail-value" id="detEmailId">-</div>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <div class="detail-label">Contact Phone</div>
+                        <div class="detail-value" id="detPhoneNumber">-</div>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <div class="detail-label">Academic Division</div>
+                        <div class="detail-value" id="detDepartment">-</div>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <div class="detail-label">Course Program</div>
+                        <div class="detail-value" id="detCourseName">-</div>
+                    </div>
+                    
+                    <div class="detail-item full-width">
+                        <div class="detail-label">Residential Address</div>
+                        <div class="detail-value" id="detAddress">-</div>
+                    </div>
+
+                    <div class="detail-item full-width">
+                        <div class="detail-label">Enrolment Date & Time</div>
+                        <div class="detail-value" id="detCreatedAt">-</div>
+                    </div>
+
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" type="button" id="closeDetailsModalBtn">Dismiss</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         5. CONFIRMATION DELETION DIALOG
+         ========================================== -->
+    <div class="modal-overlay" id="deleteConfirmModal">
+        <div class="modal-content" style="max-width: 440px;">
+            <div class="modal-header" style="background-color: var(--danger-light); color: var(--danger); border-bottom-color: rgba(220, 38, 38, 0.1);">
+                <h3>Expel / Delete Student Log</h3>
+                <i class='bx bx-x modal-close-btn' id="closeDeleteConfirmModal"></i>
+            </div>
+            <div class="modal-body" style="padding: 20px 24px 8px 24px;">
+                <p style="font-size: 14px; color: var(--text-secondary); line-height: 1.6;">
+                    Are you sure you want to permanently expel <strong id="deleteStudentNameText" style="color: var(--text-primary);"></strong> (<span id="deleteStudentIdText"></span>) from the Active Student Registry?
+                    This action is immediate and cannot be undone.
+                </p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" type="button" id="cancelDeleteConfirmModal">Cancel</button>
+                <button class="btn btn-danger" type="button" id="confirmDeleteBtn">Permanently Expel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script binding -->
+    <script src="js/app.js"></script>
+</body>
+</html>

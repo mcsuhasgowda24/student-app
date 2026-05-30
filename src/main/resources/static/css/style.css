@@ -1,0 +1,807 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap');
+
+/* ==========================================
+   CLASSIC EDITORIAL PALETTE (Warm Ivy & Paper)
+   ========================================== */
+:root {
+    --font-sans: 'Inter', -apple-system, sans-serif;
+    --font-serif: 'Lora', Georgia, serif;
+
+    /* Tight, real-world transitions */
+    --transition-fast: 0.1s ease;
+    --transition-normal: 0.18s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    
+    /* Strict paper-sheet design (no floating cards or heavy shadows) */
+    --shadow-flat: 0 1px 2px rgba(0,0,0,0.03);
+    --shadow-card: 0 1px 3px rgba(27, 51, 34, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+    --shadow-modal: 0 15px 30px rgba(15, 29, 19, 0.08);
+
+    /* Professional, sharp border radius (Traditional print feel) */
+    --radius-xs: 2px;
+    --radius-sm: 4px;
+    --radius-md: 6px;
+    --radius-full: 9999px;
+
+    /* [DEFAULT] Warm Academic Light Theme (Paper & Cypress) */
+    --bg-primary: #f6f5f0;     /* Soft warm parchment paper */
+    --bg-secondary: #ffffff;   /* Pure white paper sheets */
+    --bg-tertiary: #ebe9e1;    /* Linen grey-sand */
+    
+    --text-primary: #19221b;   /* Dense charcoal ink */
+    --text-secondary: #4a544d; /* Muted slate-forest */
+    --text-muted: #858e87;     /* Soft botanical grey */
+    
+    --primary: #1b3322;        /* Ivy / Deep Cypress Green */
+    --primary-hover: #122217;
+    --primary-light: #f0f3f1;
+    
+    --success: #2c5e3b;        /* Botanical Green */
+    --success-light: #edf5ef;
+    
+    --warning: #b45309;        /* Warm Copper */
+    --warning-light: #fffbeb;
+    
+    --danger: #9f1239;         /* Crimson Ink */
+    --danger-light: #fff1f2;
+
+    --border-color: #d1d5db;   /* Warm grey dividers */
+    --border-hover: #9ca3af;
+}
+
+/* Matte Midnight Forest Theme (Classic Dark Palette) */
+[data-theme="dark"] {
+    --bg-primary: #0a0f0b;     /* Inky black-forest */
+    --bg-secondary: #121a14;   /* Deep cypress slate */
+    --bg-tertiary: #19241b;    /* Charcoal forest */
+    
+    --text-primary: #f2efe9;   /* Off-white parchment text */
+    --text-secondary: #a1aba3; /* Muted sage */
+    --text-muted: #5e6b61;     /* Charcoal botanical */
+    
+    --primary: #b5c4b8;        /* Pale Sage Green */
+    --primary-hover: #d2ded5;
+    --primary-light: rgba(181, 196, 184, 0.1);
+    
+    --success: #81c784;
+    --success-light: rgba(129, 199, 132, 0.1);
+    
+    --warning: #fb8c00;
+    --warning-light: rgba(251, 140, 0, 0.1);
+    
+    --danger: #fda4af;
+    --danger-light: rgba(253, 164, 175, 0.1);
+
+    --border-color: #243328;   /* Sage border line */
+    --border-hover: #3a4f3f;
+    
+    --shadow-flat: 0 1px 2px rgba(0,0,0,0.4);
+    --shadow-card: 0 4px 10px rgba(0, 0, 0, 0.5);
+    --shadow-modal: 0 20px 40px rgba(0, 0, 0, 0.7);
+}
+
+/* ==========================================
+   BASE EDITORIAL ELEMENT STYLES
+   ========================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-sans);
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.6;
+    overflow-x: hidden;
+    transition: background-color var(--transition-normal), color var(--transition-normal);
+    -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    color: var(--primary);
+    letter-spacing: -0.01em;
+}
+
+/* Elegant scrollbars */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+::-webkit-scrollbar-track {
+    background: var(--bg-primary);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: var(--radius-xs);
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--text-muted);
+}
+
+/* Smooth Editorial Animations */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.view {
+    display: none;
+    animation: fadeIn var(--transition-slow);
+}
+.view.active {
+    display: block;
+}
+
+/* ==========================================
+   AUTHENTICATION CARD PAGE (Print Editorial Feel)
+   ========================================== */
+.login-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: var(--bg-primary);
+    padding: 24px;
+}
+
+.login-card {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    padding: 40px;
+    width: 100%;
+    max-width: 400px;
+    box-shadow: var(--shadow-card);
+    animation: slideUp var(--transition-slow);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 20px;
+    justify-content: center;
+}
+
+.brand-logo {
+    font-size: 24px;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+}
+
+.brand-name {
+    font-family: var(--font-serif);
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--primary);
+    letter-spacing: -0.01em;
+}
+
+.login-header {
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.login-header h2 {
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.login-header p {
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-label {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-secondary);
+}
+
+.form-input {
+    width: 100%;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    padding: 8px 12px;
+    font-size: 14px;
+    color: var(--text-primary);
+    transition: border-color var(--transition-fast);
+}
+
+.form-input:focus {
+    border-color: var(--primary);
+}
+
+/* Sharp, elegant flat buttons (Traditional print feel) */
+.btn {
+    width: 100%;
+    background: var(--primary);
+    color: var(--bg-primary); /* High contrast Ivory/White text on green */
+    border: 1px solid var(--primary);
+    padding: 10px 18px;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+[data-theme="dark"] .btn {
+    color: var(--bg-primary); /* In dark theme, primary is dark green so text is dark too */
+}
+
+.btn:hover {
+    background: var(--primary-hover);
+    border-color: var(--primary-hover);
+}
+
+.btn-secondary {
+    background: var(--bg-secondary);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+}
+.btn-secondary:hover {
+    background: var(--bg-tertiary);
+    border-color: var(--border-hover);
+}
+
+.btn-danger {
+    background: var(--danger);
+    border-color: var(--danger);
+    color: white;
+}
+.btn-danger:hover {
+    background: #881337;
+    border-color: #881337;
+}
+
+.error-message {
+    background: var(--danger-light);
+    border: 1px solid rgba(159, 18, 57, 0.1);
+    color: var(--danger);
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    font-size: 12px;
+    margin-bottom: 16px;
+    display: none;
+    align-items: center;
+    gap: 6px;
+}
+
+/* ==========================================
+   THE REGISTRY PORTAL LAYOUT (Clean top navbar)
+   ========================================== */
+.topbar {
+    background: var(--bg-secondary);
+    border-bottom: 1px solid var(--border-color);
+    padding: 16px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: var(--shadow-flat);
+}
+
+.topbar-logo-area {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.topbar-logo-area .brand-logo {
+    font-size: 32px;
+    color: var(--primary);
+}
+
+.topbar-logo-area h1 {
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.topbar-logo-area .subtitle {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.user-badge-container {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.user-badge-container .avatar {
+    width: 28px;
+    height: 28px;
+    background: var(--primary-light);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-full);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.btn-logout {
+    background: none;
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    padding: 6px 14px;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 600;
+    width: auto;
+}
+.btn-logout:hover {
+    background: var(--bg-primary);
+    border-color: var(--text-muted);
+}
+
+/* ==========================================
+   ASYMMETRIC DIRECTORY LEDGER PANEL
+   ========================================== */
+.ledger-layout {
+    display: flex;
+    padding: 32px 40px;
+    gap: 32px;
+    max-width: 1600px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+/* LEFT CONTROLS: TEXT BASED */
+.control-panel {
+    width: 280px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.panel-section {
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 24px;
+}
+
+.control-panel h3 {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: var(--text-muted);
+}
+
+.search-box {
+    position: relative;
+}
+
+.search-icon {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    font-size: 16px;
+}
+
+.search-box .search-input {
+    width: 100%;
+    padding: 8px 36px 8px 12px;
+    font-size: 13px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    transition: border-color var(--transition-fast);
+}
+
+.search-box .search-input:focus {
+    border-color: var(--primary);
+}
+
+/* Textual Registry stats (no boxy AI cards) */
+.registry-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.stat-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+}
+
+.stat-lbl {
+    color: var(--text-secondary);
+}
+
+.stat-val {
+    font-family: var(--font-serif);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+/* RIGHT LEDGER TABLE */
+.ledger-main {
+    flex-grow: 1;
+    overflow: hidden;
+}
+
+.table-container-card {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-card);
+}
+
+.data-table-wrapper {
+    overflow-x: auto;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 13px;
+}
+
+.data-table th {
+    background: var(--bg-primary);
+    color: var(--text-secondary);
+    font-weight: 700;
+    padding: 12px 18px;
+    border-bottom: 2px solid var(--border-color);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.data-table td {
+    padding: 12px 18px;
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-primary);
+}
+
+.data-table tbody tr:hover td {
+    background-color: var(--bg-primary);
+}
+
+/* Division text labels instead of rounded glowing pill capsules */
+.student-badge {
+    display: inline-block;
+    padding: 2px 6px;
+    border-radius: var(--radius-xs);
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border: 1px solid var(--border-color);
+    background: var(--bg-primary);
+}
+
+.student-badge.dept-cse { color: #0f172a; background: #e2e8f0; }
+.student-badge.dept-ece { color: #1e3a27; background: #edf5ef; }
+.student-badge.dept-me { color: #78350f; background: #fef3c7; }
+.student-badge.dept-civil { color: #7f1d1d; background: #fee2e2; }
+
+[data-theme="dark"] .student-badge {
+    background: var(--bg-tertiary);
+    color: var(--text-primary);
+}
+
+.action-btns-cell {
+    display: flex;
+    justify-content: flex-end;
+    gap: 6px;
+}
+
+/* Ledger inline actions */
+.btn-icon {
+    width: 24px;
+    height: 24px;
+    border-radius: var(--radius-xs);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 12px;
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    background: var(--bg-secondary);
+}
+
+.btn-icon:hover {
+    background: var(--bg-tertiary);
+    color: var(--primary);
+    border-color: var(--border-hover);
+}
+
+.btn-icon.delete-btn:hover {
+    color: var(--danger);
+    border-color: var(--danger);
+}
+
+/* Empty Registry state */
+.empty-state {
+    padding: 60px 24px;
+    text-align: center;
+    display: none;
+}
+
+.empty-state.active {
+    display: block;
+}
+
+.empty-icon {
+    font-size: 32px;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+}
+
+.empty-state h3 {
+    font-family: var(--font-serif);
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.empty-state p {
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+/* ==========================================
+   MODAL PANEL LAYOUT (Traditional Ledger Box)
+   ========================================== */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(25, 34, 27, 0.4);
+    z-index: 1000;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 24px;
+    animation: fadeIn var(--transition-fast);
+}
+
+.modal-overlay.active {
+    display: flex;
+}
+
+.modal-content {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    width: 100%;
+    max-width: 580px;
+    box-shadow: var(--shadow-modal);
+    animation: slideUp var(--transition-slow);
+    overflow: hidden;
+}
+
+.modal-header {
+    padding: 16px 24px;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--bg-primary);
+}
+
+.modal-header h3 {
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.modal-close-btn {
+    font-size: 18px;
+    color: var(--text-muted);
+    cursor: pointer;
+}
+.modal-close-btn:hover {
+    color: var(--text-primary);
+}
+
+.modal-body {
+    padding: 24px;
+    max-height: calc(100vh - 160px);
+    overflow-y: auto;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.form-grid .form-group.full-width {
+    grid-column: span 2;
+}
+
+.modal-footer {
+    padding: 14px 24px;
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    background: var(--bg-primary);
+}
+
+.modal-footer button {
+    width: auto;
+}
+
+.invalid-feedback {
+    color: var(--danger);
+    font-size: 10px;
+    margin-top: 2px;
+    font-weight: 600;
+    display: none;
+}
+
+.form-input.is-invalid {
+    border-color: var(--danger);
+}
+
+/* ==========================================
+   TOAST NOTIFICATION ENGINE
+   ========================================== */
+.toast-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    z-index: 9999;
+}
+
+.toast {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-xs);
+    padding: 10px 14px;
+    width: 280px;
+    box-shadow: var(--shadow-card);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    animation: slideInRight var(--transition-normal);
+}
+
+.toast-icon {
+    font-size: 15px;
+}
+.toast.success .toast-icon { color: var(--success); }
+.toast.danger .toast-icon { color: var(--danger); }
+.toast.info .toast-icon { color: var(--primary); }
+
+.toast-message {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+/* ==========================================
+   PROFILE BOOK DETAILS GRID
+   ========================================== */
+.detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.detail-item {
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.detail-item.full-width {
+    grid-column: span 2;
+}
+
+.detail-label {
+    font-size: 10px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 700;
+    margin-bottom: 2px;
+}
+
+.detail-value {
+    font-size: 13px;
+    color: var(--text-primary);
+    font-weight: 500;
+}
+
+/* ==========================================
+   RESPONSIVE DESIGN BINDINGS
+   ========================================== */
+@media (max-width: 1024px) {
+    .ledger-layout {
+        flex-direction: column;
+        padding: 24px;
+    }
+    
+    .control-panel {
+        width: 100%;
+    }
+    
+    .topbar {
+        padding: 16px 24px;
+    }
+}
+
+@media (max-width: 768px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+    .form-grid .form-group.full-width {
+        grid-column: span 1;
+    }
+    .detail-grid {
+        grid-template-columns: 1fr;
+    }
+    .detail-item.full-width {
+        grid-column: span 1;
+    }
+}
